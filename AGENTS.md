@@ -47,6 +47,8 @@ On a machine where the paperflow repository is not yet a skill base, register it
 
 - `STUDY.yaml` - study name, title and the team file it points to.
 - `hypotheses/H-00N.yaml`, `questions/Q-00N.yaml` - hypotheses and questions. Decision rules are frozen (`frozen_sha256`, `frozen_at`) before data is collected; do not change a frozen rule after seeing data. Add a new version instead.
+- `innovations/I-00N.yaml` - what each hypothesis claims as new, with the searches, the closest works and the assessment.
+- `rules/*.yaml` - analysis rules (bootstrap intervals) that products name.
 - `sources/S-00N/source.yaml` - source descriptions and hashes. The audio itself is not stored here.
 - `data/D-00N/` - datasets: `dataset.yaml`, `manifest.json`, `raw/` (inputs and Slurm job records) and `derived/` (tables built by `tools/`).
 - `products/P-00N/` - `product.json` (envelope, written by hand, sealed by the CLI), `data.csv` (built by `tools/build_products.py` for P-001 to P-004 and by `tools/revision_products.py` for P-005 to P-015) and one `<chart-id>.svg` per declared chart (drawn by `tools/draw_charts.py`, recorded as `chart` outputs for a typeset paper). `products/products.yaml` lists them.
@@ -54,8 +56,9 @@ On a machine where the paperflow repository is not yet a skill base, register it
 - `posters/<name>/` - posters over this study (`POSTER.yaml`, with the study as `asr: ../..`). A poster reads the study and never changes it; see the paperflow `write-poster` skill. Check with `paperflow poster validate posters/<name>`.
 - `presentation/report.yaml` and `presentation/text.md` - the report. Every number in the prose is a reference to a product cell (for example `P-001#1.0@wer`), not a typed value.
 - `overview/` - generated (`README.md`, `graph.mmd`, `schedule.mmd`). Regenerate; do not hand-edit.
-- `team/TEAM.yaml` - members with name, role and period only. No e-mail addresses or accounts.
+- `team/TEAM.yaml` - members with name, role and period only, and the AI reviewers of the paper (`ai_reviewers`). No e-mail addresses or accounts.
 - `tools/` - Python scripts. `tools/hpc/` holds the Slurm `.sbatch` files for the cluster.
+- `docker-compose.yml` - runs Paperflow Viewer on this study (port 8081). `Dockerfile` - static snapshot of the study served by nginx.
 - `.paperflow/` - registry written by the CLI; ignored by git.
 
 ## Checks

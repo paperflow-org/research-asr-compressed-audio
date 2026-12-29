@@ -9,7 +9,7 @@ The repository root is the root of the study. The study structure follows the Pa
 - Model: `openai/whisper-large-v3-turbo` at a fixed revision, fp16, greedy decoding, English.
 - Test set: three U.S. Supreme Court oral arguments (dockets 23-1345, 23-146 and 23-824, about 2.65 hours, 30,369 reference words), scored against the official transcripts with the Whisper English text normalizer.
 - Time compression: ffmpeg `atempo`, from 1.0x to 3.0x.
-- Compute: Northeastern's Explorer cluster (Slurm). Recognition ran on one NVIDIA L40S and the ffmpeg timing on CPU nodes. Each dataset keeps its job record (sacct, GPU samples, environment, pip freeze) under `data/D-00N/raw/job/`.
+- Compute: Northeastern's Explorer cluster (Slurm). Recognition ran on one NVIDIA L40S and the ffmpeg timing on CPU nodes. Each dataset collected on the cluster keeps its job record (sacct, environment, logs, and for GPU runs GPU samples and pip freeze) under `data/D-00N/raw/job/`.
 
 ## Results
 
@@ -25,7 +25,7 @@ The report is in [`presentation/`](presentation/): `report.yaml` holds the secti
 
 This table is a hand-written summary. The values of record are the products in `products/`.
 
-A poster over the study is in [`posters/time-compression/`](posters/time-compression/): one 36 × 24 in sheet with the three recorded verdicts, numbers read from product cells and charts of the products. It reads the study as `asr` without changing it. Parts that show exploratory products are labelled as such. No snapshot is kept yet, so Paperflow Viewer marks the sheet as a draft; `paperflow viewer` lists it under Posters.
+A poster over the study is in [`posters/time-compression/`](posters/time-compression/): one 36 × 24 in sheet with the three recorded verdicts, numbers read from product cells and charts of the products. It reads the study as `asr` without changing it. Parts that show exploratory products are labelled as such. Snapshots `v1` to `v3` are kept in `posters/time-compression/snapshots/`; `H-001` has changed since `v3`, so Paperflow Viewer marks the sheet as a draft; `paperflow viewer` lists it under Posters.
 
 Datasets D-008 to D-014 and products P-005 to P-015 were added for the revisions of the paper in [`papers/`](papers/) and came after these verdicts. They are exploratory: they answer no question and test no hypothesis, so they do not change the table above.
 
@@ -44,12 +44,12 @@ Two rounds of search found no work that covers any of the three as stated. This 
 ## Rebuilding
 
 - `tools/score.py`, `tools/score_followup.py`, `tools/score_revision.py` and `tools/score_diag.py` rebuild the derived dataset tables from the raw transcripts. The exact command is the `derive.command` of each derived dataset (`data/D-00N/dataset.yaml`).
-- `python3 tools/build_products.py` rebuilds products P-001 to P-004, including the bootstrap intervals; it reads its settings from `rules/bootstrap-interval.yaml` and the per-block error counts (`data/D-00N/derived/wer_blocks.csv`, written by `tools/wer_blocks.py`). `tools/revision_products.py` rebuilds the exploratory products P-005 to P-015. `paperflow seal P-00N` fills in their hashes.
+- `python3 tools/build_products.py` rebuilds products P-001 to P-004, including the bootstrap intervals; it reads its settings from `rules/bootstrap-interval.yaml` and the per-block error counts (`data/D-00N/derived/wer_blocks.csv`, written by `tools/wer_blocks.py`). `tools/revision_products.py` rebuilds the exploratory products P-005 to P-015. `tools/draw_charts.py` redraws the chart SVG files of the products from their declarations. `paperflow seal P-00N` fills in their hashes.
 - `paperflow validate` and `paperflow readme --out-dir overview --check` check the study. `paperflow graph --format gantt --out overview/schedule.mmd --check` checks the schedule chart.
 
 ## Team and schedule
 
-The team is in [`team/TEAM.yaml`](team/TEAM.yaml) and is named by `team:` in `STUDY.yaml`. It has one member, Kun Yu (`kun-yu`): name, role and period only. Every actor recorded in this study is him: `kun-yu` drafted, verified the sources, froze the rules, collected the data, built the products, judged the verdicts and wrote the report on 2026-12-21, and on 2026-12-22 refroze the rules as version 2, rebuilt the products with intervals, judged again and revised the report. Every stage is therefore finished and there is no `PLAN.yaml`: a plan is only needed for stages that are still open. `paperflow team` lists the members, `paperflow schedule` shows who finished each stage and when, and [`overview/schedule.mmd`](overview/schedule.mmd) is the same schedule as a Mermaid gantt chart.
+The team is in [`team/TEAM.yaml`](team/TEAM.yaml) and is named by `team:` in `STUDY.yaml`. It has one member, Kun Yu (`kun-yu`): name, role and period only. It also declares four AI reviewers (`ai_reviewers`) that review the paper; their comments are in `papers/time-compression/reviews/`. Every actor recorded in this study is him: `kun-yu` drafted, verified the sources, froze the rules, collected the data, built the products, judged the verdicts and wrote the report on 2026-12-21, and on 2026-12-22 refroze the rules as version 2, rebuilt the products with intervals, judged again and revised the report. Every stage is therefore finished and there is no `PLAN.yaml`: a plan is only needed for stages that are still open. `paperflow team` lists the members, `paperflow schedule` shows who finished each stage and when, and [`overview/schedule.mmd`](overview/schedule.mmd) is the same schedule as a Mermaid gantt chart.
 
 The audio files are not stored here. Their sources and SHA-256 hashes are recorded in `sources/` and in `data/D-001/raw/`.
 
